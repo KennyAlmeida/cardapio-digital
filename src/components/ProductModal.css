@@ -1,0 +1,168 @@
+/* src/components/ProductModal.css */
+
+/* --- ESTILOS GERAIS E PARA DESKTOP --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background-color: var(--color-branco);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+}
+
+.modal-handle {
+  display: none; /* O puxador só aparece no mobile */
+}
+
+/* ... (outros estilos de desktop que já criamos para imagem, info, etc.) ... */
+.modal-close-button, .modal-imagem, .modal-info, .modal-nome, .modal-descricao, .modal-footer, .modal-preco, .add-to-cart-button {
+  /* Estilos base que podem ser sobrescritos */
+}
+
+.modal-imagem {
+  flex: 0 0 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.modal-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.modal-nome {
+  font-size: 2.2rem;
+}
+
+.modal-descricao {
+  flex-grow: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #666;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-preco {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--color-principal);
+}
+
+.add-to-cart-button {
+  background-color: var(--color-principal);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.add-to-cart-button:hover {
+  opacity: 0.9;
+}
+
+
+/* -------------------------------------------------- */
+/* --- ESTILOS PARA O MODAL "BOTTOM SHEET" NO MOBILE --- */
+/* -------------------------------------------------- */
+@keyframes slideInUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    align-items: flex-end; /* Alinha o modal na parte de baixo */
+    padding: 0;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    height: auto; /* Altura se ajusta ao conteúdo */
+    max-height: 85vh; /* Ocupa no máximo 85% da altura da tela */
+    border-radius: 20px 20px 0 0; /* Arredonda apenas os cantos superiores */
+    flex-direction: column; /* Volta para o layout de coluna única */
+    gap: 0;
+    padding: 0;
+    transition: transform 0.2s ease-out;
+    animation: slideInUp 0.4s ease-out; /* Nova animação */
+  }
+
+  .modal-info{
+    padding: 5px 15px;
+  }
+
+  .modal-handle {
+    display: block;
+    width: 50px;
+    height: 5px;
+    background-color: #ccc;
+    border-radius: 10px;
+    margin: 15px auto 15px; /* Centraliza o puxador */
+  }
+  
+  .modal-imagem {
+    height: 200px; /* Imagem menor no mobile */
+    margin-bottom: 15px;
+  }
+  
+  .modal-nome {
+    font-size: 1.5rem;
+  }
+  
+  .modal-descricao {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .modal-footer {
+    flex-direction: column; /* Empilha preço e botão */
+    gap: 15px;
+    align-items: stretch; /* Estica os itens */
+    padding-right: 15px;
+  }
+
+  .modal-preco {
+    font-size: 23px;
+    text-align: right; /* Centraliza o preço */
+  }
+  
+  .add-to-cart-button {
+    width: 100%; /* Botão ocupa a largura total */
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+
+  .modal-close-button{
+    display: none; /* Esconde o botão de fechar no mobile */
+  }
+}

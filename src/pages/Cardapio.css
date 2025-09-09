@@ -1,0 +1,12 @@
+/* src/pages/Cardapio.css */
+.cardapio-titulo {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: var(--color-texto);
+}
+
+
+.menu-category-section {
+  padding-top: 20px; 
+}

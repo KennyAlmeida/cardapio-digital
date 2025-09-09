@@ -1,0 +1,81 @@
+/* src/components/CategoryTabs.css */
+.category-tabs-container {
+  background-color: var(--color-fundo);
+  position: sticky;
+  top: 0; /* Altura aproximada do seu header. Ajuste se necessário. */
+  z-index: 500;
+  /* Remova o padding vertical aqui, ou ajuste-o */
+  padding: 8px 0 0 0; /* Este padding é vertical */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.category-tabs {
+  display: flex;
+  justify-content: flex-start; /* Alinha à esquerda em telas grandes e para o carrossel */
+  align-items: center;
+  list-style: none;
+  margin: 0 auto;
+  /* MODIFICAÇÃO CHAVE: Remova ou zere o padding lateral AQUI */
+  padding: 0; /* <-- Zere o padding lateral do ul */
+  max-width: 1200px; /* Garante que não estoure em telas muito largas */
+  width: 100%; /* Garante que o ul ocupe 100% do seu contêiner */
+  overflow-x: auto; /* Permite scroll horizontal em telas pequenas */
+  -webkit-overflow-scrolling: touch; /* Melhora a experiência de scroll no iOS */
+}
+
+/* Esconde a barra de rolagem mas mantém a funcionalidade */
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ajuste o padding individual de cada item/link da tab */
+.tab-link {
+  display: block;
+  padding: 10px 15px; /* <-- Ajustado para um padding menor, individual por item */
+  margin: 0 5px;
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: bold;
+  white-space: nowrap; /* Impede que o nome da categoria quebre a linha */
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.tab-link:hover {
+  color: var(--color-principal);
+  border-bottom-color: var(--color-principal);
+}
+
+.tab-link.active {
+  color: var(--color-principal);
+  border-bottom-color: var(--color-principal);
+  font-weight: bold;
+}
+
+
+/* Para centralizar em telas maiores se preferir */
+@media (min-width: 768px) {
+  .category-tabs {
+    justify-content: center; /* Centraliza o menu em telas maiores */
+    padding: 0; /* Garante que não tenha padding lateral em telas maiores também */
+  }
+  .tab-link {
+     margin: 0 10px; /* Mais espaço entre os links em telas maiores */
+  }
+}
+
+/* Media query para telas muito pequenas, caso os 15px ainda sejam muito */
+@media (max-width: 400px) {
+    .tab-link {
+        padding: 8px 10px; /* Padding ainda menor para telas ultra-estreitas */
+        margin: 0 3px;
+    }
+}
+
+.category-tabs-container {
+  /* ... (outros estilos) ... */
+  position: sticky;
+  top: 0; /* <-- MUDE ESTE VALOR PARA 0 */
+  z-index: 500;
+  /* ... */
+}

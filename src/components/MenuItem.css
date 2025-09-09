@@ -1,0 +1,92 @@
+/* src/components/MenuItem.css */
+
+/* --- ESTILOS GERAIS E PARA DESKTOP --- */
+.menu-item {
+  background-color: var(--color-branco);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.menu-item-imagem {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.menu-item-info {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item-header {
+  /* No desktop, este container não precisa de estilos especiais */
+}
+
+.menu-item-nome {
+  margin: 0 0 10px 0;
+  font-size: 1.25rem;
+}
+
+.menu-item-descricao {
+  font-size: 0.9rem;
+  color: #666;
+  flex-grow: 1;
+  margin-bottom: 15px;
+}
+
+.menu-item-preco {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-principal);
+  text-align: right;
+  margin: 0; /* Reset de margem */
+}
+
+
+/* ------------------------------------------- */
+/* --- ESTILOS PARA MOBILE (Conforme a referência) --- */
+/* ------------------------------------------- */
+@media (max-width: 768px) {
+  .menu-item-info {
+    padding: 12px; /* Um pouco menos de padding no mobile */
+  }
+
+  .menu-item-header {
+    display: flex; /* ATIVA O FLEXBOX */
+    justify-content: space-between; /* Joga o nome para a esquerda e o preço para a direita */
+    align-items: center; /* Alinha verticalmente, caso um seja maior que o outro */
+    gap: 10px; /* Adiciona um espaço entre eles, se necessário */
+  }
+
+  .menu-item-nome {
+    margin: 0; /* Remove a margem de baixo do nome */
+    font-size: 1rem; /* Fonte um pouco menor */
+    font-weight: 600;
+  }
+  
+  .menu-item-preco {
+    font-size: 1rem; /* Fonte um pouco menor */
+    text-align: right; /* Garante o alinhamento à direita */
+    white-space: nowrap; /* Impede que o preço quebre a linha */
+  }
+
+  .menu-item-descricao {
+    display: none; /* <-- A MÁGICA ACONTECE AQUI: esconde a descrição no mobile */
+  }
+
+  .menu-item-imagem {
+    height: 250px;
+  }
+}
