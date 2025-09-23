@@ -8,7 +8,8 @@ const menuData = [
     descricao: 'Hambúrguer de 150g, queijo cheddar, alface, tomate, picles e molho especial da casa no pão brioche.',
     preco: 28.50,
     categoria: 'Hambúrgueres',
-    imagem: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800'
+    imagem: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800',
+    tags: ['vegetariano', 'picante']
   },
   {
     id: 2,

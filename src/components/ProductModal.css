@@ -89,6 +89,12 @@
   opacity: 0.9;
 }
 
+.mobile-hide{
+  display: block;
+}
+.desktop-hide{
+  display: none;
+}
 
 /* -------------------------------------------------- */
 /* --- ESTILOS PARA O MODAL "BOTTOM SHEET" NO MOBILE --- */
@@ -164,5 +170,13 @@
 
   .modal-close-button{
     display: none; /* Esconde o botão de fechar no mobile */
+  }
+
+  .desktop-hide {
+    display: none;
+  }
+
+  .mobile-hide {
+    display: block;
   }
 }

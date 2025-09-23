@@ -1,26 +1,29 @@
 /* src/components/MenuItem.css */
 
-/* --- ESTILOS GERAIS E PARA DESKTOP --- */
+/* --- ESTILOS GERAIS --- */
 .menu-item {
   background-color: var(--color-branco);
   border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  display: flex;
-  flex-direction: column;
+  margin-bottom: 15px; /* Espaçamento entre os cards na lista mobile */
   cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex; /* Padrão flex para mobile: imagem e info lado a lado */
+  flex-direction: row;
 }
 
 .menu-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 }
 
 .menu-item-imagem {
-  width: 100%;
-  height: 200px;
+  width: 150px;
+  height: 140px;
   object-fit: cover;
+  border-radius: 8px 0 0 8px; /* Arredonda apenas os cantos esquerdos para mobile */
+  flex-shrink: 0;
 }
 
 .menu-item-info {
@@ -28,65 +31,152 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .menu-item-header {
-  /* No desktop, este container não precisa de estilos especiais */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 5px;
+  gap: 5px;
+  margin-bottom: 6px;
 }
 
 .menu-item-nome {
-  margin: 0 0 10px 0;
-  font-size: 1.25rem;
-}
-
-.menu-item-descricao {
-  font-size: 0.9rem;
-  color: #666;
-  flex-grow: 1;
-  margin-bottom: 15px;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  line-height: 1.3;
 }
 
 .menu-item-preco {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
   color: var(--color-principal);
-  text-align: right;
-  margin: 0; /* Reset de margem */
+  white-space: nowrap;
+  margin: 0;
+}
+
+.menu-item-descricao {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* NOVO: Estilos para as tags */
+.menu-item-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px; /* Espaço acima das tags */
+}
+
+.menu-item-tag .tag-icon {
+  font-size: 1.1rem; /* Tamanho do ícone da tag */
+  color: #888; /* Cor padrão para ícones */
+}
+
+/* Cores específicas para tags (ex: pimenta vermelha) */
+.menu-item-tag .tag-picante {
+  color: #e74c3c; /* Vermelho picante */
+}
+.menu-item-tag .tag-vegetariano, .menu-item-tag .tag-vegano {
+  color: #27ae60; /* Verde */
+}
+.menu-item-tag .tag-favorito {
+  color: #ff6b6b; /* Rosa/Vermelho para favorito */
+}
+/* Adicione mais estilos para outras tags conforme o ícone e a cor */
+
+
+/* ------------------------------------------- */
+/* --- DARK MODE ADJUSTMENTS --- */
+/* ------------------------------------------- */
+.dark-mode .menu-item {
+  box-shadow: 0 2px 5px rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .menu-item:hover {
+  box-shadow: 0 5px 10px rgba(255, 255, 255, 0.15);
+}
+
+.dark-mode .menu-item-nome,
+.dark-mode .menu-item-descricao {
+  color: var(--color-texto); /* Usa a cor de texto definida para o dark mode */
+}
+.dark-mode .menu-item-tag .tag-icon {
+  color: #bbb; /* Cor de ícone mais clara no dark mode */
 }
 
 
 /* ------------------------------------------- */
-/* --- ESTILOS PARA MOBILE (Conforme a referência) --- */
+/* --- MEDIA QUERY PARA DESKTOPS (3 colunas, imagem acima do texto) --- */
 /* ------------------------------------------- */
-@media (max-width: 768px) {
-  .menu-item-info {
-    padding: 12px; /* Um pouco menos de padding no mobile */
-  }
-
-  .menu-item-header {
-    display: flex; /* ATIVA O FLEXBOX */
-    justify-content: space-between; /* Joga o nome para a esquerda e o preço para a direita */
-    align-items: center; /* Alinha verticalmente, caso um seja maior que o outro */
-    gap: 10px; /* Adiciona um espaço entre eles, se necessário */
-  }
-
-  .menu-item-nome {
-    margin: 0; /* Remove a margem de baixo do nome */
-    font-size: 1rem; /* Fonte um pouco menor */
-    font-weight: 600;
-  }
-  
-  .menu-item-preco {
-    font-size: 1rem; /* Fonte um pouco menor */
-    text-align: right; /* Garante o alinhamento à direita */
-    white-space: nowrap; /* Impede que o preço quebre a linha */
-  }
-
-  .menu-item-descricao {
-    display: none; /* <-- A MÁGICA ACONTECE AQUI: esconde a descrição no mobile */
+@media (min-width: 769px) { /* Este breakpoint deve ser o mesmo do MenuList.css */
+  .menu-item {
+    flex-direction: column; /* Faz o card ser vertical (imagem em cima, texto embaixo) */
+    height: 100%; /* Garante que todos os cards na linha tenham a mesma altura */
+    text-align: left; /* Alinha o texto à esquerda */
+    margin-bottom: 0; /* Remove a margem inferior aqui, pois o gap do grid já cuida do espaçamento */
   }
 
   .menu-item-imagem {
-    height: 250px;
+    width: 100%; /* Imagem ocupa a largura total do card */
+    height: 160px; /* Altura da imagem no desktop (ajuste conforme necessário) */
+    border-radius: 8px 8px 0 0; /* Arredonda os cantos superiores da imagem */
+    margin-bottom: 0; /* Remove qualquer margem da imagem */
   }
+
+  .menu-item-info {
+    padding: 15px; /* Ajuste o padding do bloco de info */
+    justify-content: flex-start; /* Alinha o conteúdo no topo do bloco */
+  }
+
+  .menu-item-header {
+    flex-direction: column; /* Nome e preço empilhados */
+    align-items: flex-start; /* Alinha ambos à esquerda */
+    margin-bottom: 5px; /* Espaço entre nome/preço e descrição */
+    gap: 0; /* Remove o gap entre nome e preço */
+  }
+
+  .menu-item-nome {
+    font-size: 1.15rem; /* Tamanho da fonte do nome no desktop */
+    line-height: 1.2;
+    margin-bottom: 2px; /* Espaço entre nome e preço */
+  }
+  
+  .menu-item-preco {
+    font-size: 1.15rem; /* Tamanho da fonte do preço no desktop */
+    font-weight: normal; /* Preço sem negrito para ser mais sutil */
+    color: var(--color-texto); /* Preço na cor do texto principal */
+    text-align: left; /* Alinha o preço à esquerda */
+  }
+
+  .menu-item-descricao {
+    display: block; /* Garante que a descrição seja visível */
+    font-size: 0.9rem; /* Tamanho da fonte da descrição */
+    -webkit-line-clamp: 3; /* Limita a 3 linhas no desktop (ajuste se precisar de mais/menos) */
+    margin-bottom: 10px; /* Espaço entre descrição e tags */
+  }
+
+  .menu-item-tags {
+    margin-top: auto; /* Empurra as tags para baixo, se o conteúdo for menor */
+    justify-content: flex-start; /* Alinha tags à esquerda */
+  }
+
+  .modal-close-button{
+    background-color: #fff;
+    border: none;
+    position: absolute;
+    right: 10px;
+    font-size: 22px;
+    top: 16px;
+  }
+
 }

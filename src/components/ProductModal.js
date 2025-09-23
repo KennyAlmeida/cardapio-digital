@@ -83,8 +83,9 @@ const ProductModal = ({ item, onClose }) => {
         <div className="modal-info">
           <h2 className="modal-nome">{item.nome}</h2>
           <p className="modal-descricao">{item.descricao}</p>
+          <p className="modal-preco mobile-hide">R$ {item.preco.toFixed(2).replace('.', ',')}</p>
         </div>
-        <div className="modal-footer">
+        <div className="modal-footer desktop-hide">
           <p className="modal-preco">R$ {item.preco.toFixed(2).replace('.', ',')}</p>
           {/* <button className="add-to-cart-button">Adicionar ao Carrinho</button> */}
         </div>

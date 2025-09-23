@@ -35,3 +35,16 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 }
+
+
+/* ------------------------------------------- */
+/* --- ESTILOS PARA DESKTOP (Layout em Grade) --- */
+/* ------------------------------------------- */
+@media (min-width: 1024px) {
+  .menu-list-items {
+    display: grid;
+    /* Define exatamente 3 colunas de larguras iguais */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* Aumenta o espaçamento no desktop */
+  }
+}
